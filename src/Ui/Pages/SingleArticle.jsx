@@ -1,103 +1,71 @@
-import React, {
-  useEffect,
-  useState,
-} from "react";
+import React, { useEffect, useState } from "react";
 
 import axios from "axios";
 
-import {
-  useNavigate,
-  useParams,
-} from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+
+const API_URL = process.env.REACT_APP_API_URL;
 
 const SingleArticle = () => {
-
   const getImageUrl = (image) => {
-  if (!image) {
-    return "https://via.placeholder.com/400x300";
-  }
+    if (!image) {
+      return "https://via.placeholder.com/400x300";
+    }
 
-  if (image.startsWith("http")) {
-    return image;
-  }
+    if (image.startsWith("http")) {
+      return image;
+    }
 
-  return `http://localhost:5000/${image}`;
-};
+    return `http://localhost:5000/${image}`;
+  };
 
   const navigate = useNavigate();
 
   const { id } = useParams();
 
-  const [article, setArticle] =
-    useState(null);
+  const [article, setArticle] = useState(null);
 
-  const [loading, setLoading] =
-    useState(true);
+  const [loading, setLoading] = useState(true);
 
-  const [relatedArticles,
-    setRelatedArticles] =
-    useState([]);
+  const [relatedArticles, setRelatedArticles] = useState([]);
 
   // ================= FETCH SINGLE ARTICLE =================
 
   const fetchArticle = async () => {
-
     try {
-
-      const res = await axios.get(
-        `http://localhost:5000/api/article/${id}`
-      );
+      const res = await axios.get(`${API_URL}/api/article/${id}`);
 
       setArticle(res.data.article);
-
     } catch (error) {
-
       console.log(error);
 
       setArticle(null);
-
     } finally {
-
       setLoading(false);
     }
   };
 
   // ================= FETCH RELATED ARTICLES =================
 
-  const fetchRelatedArticles =
-    async () => {
-
-      try {
-
-        const res = await axios.get(
-          "http://localhost:5000/api/article/all-articles"
-        );
-
-        setRelatedArticles(
-          res.data.articles
-        );
-
-      } catch (error) {
-
-        console.log(error);
-
-      }
-    };
+  const fetchRelatedArticles = async () => {
+    try {
+      const res = await axios.get(`${API_URL}/api/article/all-articles`);
+      setRelatedArticles(res.data.articles);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   useEffect(() => {
-
     fetchArticle();
 
     fetchRelatedArticles();
-
   }, [id]);
 
   // ================= LOADING =================
 
   if (loading) {
-
     return (
-
       <div
         style={{
           minHeight: "100vh",
@@ -112,16 +80,13 @@ const SingleArticle = () => {
       >
         Loading...
       </div>
-
     );
   }
 
   // ================= ARTICLE NOT FOUND =================
 
   if (!article) {
-
     return (
-
       <div
         style={{
           minHeight: "100vh",
@@ -136,7 +101,6 @@ const SingleArticle = () => {
           fontFamily: "Georgia, serif",
         }}
       >
-
         <p>Article Not Found 😔</p>
 
         <button
@@ -152,14 +116,11 @@ const SingleArticle = () => {
         >
           Go Back
         </button>
-
       </div>
-
     );
   }
 
   return (
-
     <div
       style={{
         background: "#f8f1e7",
@@ -168,178 +129,103 @@ const SingleArticle = () => {
         color: "#1a1a1a",
       }}
     >
-
       {/* HERO SECTION */}
 
       <div className="hero-section">
-
         <div className="container">
-
           {/* BACK BUTTON */}
 
-          <button
-            onClick={() => navigate(-1)}
-            className="back-btn"
-          >
+          <button onClick={() => navigate(-1)} className="back-btn">
             ← Back
           </button>
 
           {/* HERO CONTENT */}
 
           <div className="hero-content text-center">
+            <span className="category-badge">{article.category}</span>
 
-            <span className="category-badge">
-
-              {article.category}
-
-            </span>
-
-            <h1 className="hero-title">
-
-              {article.title}
-
-            </h1>
+            <h1 className="hero-title">{article.title}</h1>
 
             <p className="hero-subtitle">
-
-              Deep thoughts and
-              meaningful words that
-              stay with you forever.
-
+              Deep thoughts and meaningful words that stay with you forever.
             </p>
-
           </div>
-
         </div>
-
       </div>
 
       {/* MAIN SECTION */}
 
       <div className="container pb-5">
-
         <div className="row">
-
           {/* LEFT SIDE */}
 
           <div className="col-lg-8">
-
             <div className="post-card">
-
               {/* FEATURE IMAGE */}
 
               <div className="img-box">
-
-<img
-  src={getImageUrl(article.image)}
-  alt={article.title}
-  className="post-img"
-/>
-
+                <img
+                  src={getImageUrl(article.image)}
+                  alt={article.title}
+                  className="post-img"
+                />
               </div>
 
               {/* CONTENT */}
 
               <div className="content-box">
-
                 {/* DATE */}
 
                 <p className="date-text">
-
-                  {new Date(
-                    article.createdAt
-                  ).toDateString()}
-
+                  {new Date(article.createdAt).toDateString()}
                 </p>
 
                 {/* ARTICLE CONTENT */}
 
-                <p className="content-text">
-
-                  {article.content}
-
-                </p>
-
+                <p className="content-text">{article.content}</p>
               </div>
 
               {/* SHARE */}
 
               <div className="share-box">
-
-                <span className="share-title">
-
-                  SHARE THIS ARTICLE
-
-                </span>
+                <span className="share-title">SHARE THIS ARTICLE</span>
 
                 <div className="share-buttons">
+                  <button className="share-btn">📸</button>
 
-                  <button className="share-btn">
-                    📸
-                  </button>
+                  <button className="share-btn">𝕏</button>
 
-                  <button className="share-btn">
-                    𝕏
-                  </button>
-
-                  <button className="share-btn">
-                    🔗
-                  </button>
-
+                  <button className="share-btn">🔗</button>
                 </div>
-
               </div>
-
             </div>
-
           </div>
 
           {/* RIGHT SIDE */}
 
           <div className="col-lg-4 mt-5 mt-lg-0">
-
             {/* CATEGORY */}
 
             <div className="sidebar-card">
+              <h5 className="sidebar-heading">CATEGORY</h5>
 
-              <h5 className="sidebar-heading">
-                CATEGORY
-              </h5>
-
-              <button className="category-btn">
-
-                {article.category}
-
-              </button>
-
+              <button className="category-btn">{article.category}</button>
             </div>
 
             {/* RELATED ARTICLES */}
 
             <div className="sidebar-card">
-
-              <h5 className="sidebar-heading">
-                YOU MIGHT ALSO LIKE
-              </h5>
+              <h5 className="sidebar-heading">YOU MIGHT ALSO LIKE</h5>
 
               {relatedArticles
-                .filter(
-                  (item) =>
-                    item._id !== article._id
-                )
+                .filter((item) => item._id !== article._id)
                 .slice(0, 5)
                 .map((item) => (
-
                   <div
                     key={item._id}
                     className="related-post"
-                    onClick={() =>
-                      navigate(
-                        `/article/${item._id}`
-                      )
-                    }
+                    onClick={() => navigate(`/article/${item._id}`)}
                   >
-
                     <img
                       src={item.image}
                       alt={item.title}
@@ -347,31 +233,17 @@ const SingleArticle = () => {
                     />
 
                     <div>
-
-                      <p className="related-title">
-
-                        {item.title}
-
-                      </p>
+                      <p className="related-title">{item.title}</p>
 
                       <small className="related-category">
-
                         {item.category}
-
                       </small>
-
                     </div>
-
                   </div>
-
                 ))}
-
             </div>
-
           </div>
-
         </div>
-
       </div>
 
       {/* CSS */}
@@ -626,9 +498,7 @@ const SingleArticle = () => {
         }
 
       `}</style>
-
     </div>
-
   );
 };
 

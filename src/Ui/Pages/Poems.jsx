@@ -7,50 +7,37 @@ import axios from "axios";
 
 import { useNavigate } from "react-router-dom";
 
-const Poems = () => {
+const API_URL = process.env.REACT_APP_API_URL;
 
+const Poems = () => {
   const navigate = useNavigate();
 
-  const [posts, setPosts] =
-    useState([]);
+  const [posts, setPosts] = useState([]);
 
-  const [loading, setLoading] =
-    useState(true);
+  const [loading, setLoading] = useState(true);
 
   // ================= FETCH POEMS =================
 
   const fetchPoems = async () => {
-
     try {
-
-      const res = await axios.get(
-        "http://localhost:5000/api/poem"
-      );
+      const res = await axios.get(`${API_URL}/api/poem`);
 
       setPosts(res.data);
-
     } catch (error) {
-
       console.log(error);
-
     } finally {
-
       setLoading(false);
     }
   };
 
   useEffect(() => {
-
     fetchPoems();
-
   }, []);
 
   // ================= LOADING =================
 
   if (loading) {
-
     return (
-
       <div
         style={{
           minHeight: "100vh",
@@ -65,12 +52,10 @@ const Poems = () => {
       >
         Loading...
       </div>
-
     );
   }
 
   return (
-
     <div
       style={{
         background: "#f8f1e7",
@@ -78,193 +63,108 @@ const Poems = () => {
         fontFamily: "Georgia, serif",
       }}
     >
-
       {/* HERO */}
 
       <div className="hero-section">
-
         <div className="container">
-
           {/* BACK BUTTON */}
 
-          <button
-            onClick={() => navigate(-1)}
-            className="back-btn"
-          >
+          <button onClick={() => navigate(-1)} className="back-btn">
             ← Back
           </button>
 
           {/* TITLE */}
 
           <div className="text-center hero-content">
+            <p className="hero-small">POEMS & WRITINGS</p>
 
-            <p className="hero-small">
-              POEMS & WRITINGS
-            </p>
-
-            <h1 className="hero-title">
-              All Poems
-            </h1>
+            <h1 className="hero-title">All Poems</h1>
 
             <p className="hero-desc">
-              Poems that whisper emotions,
-              memories and feelings
-              straight from the soul.
+              Poems that whisper emotions, memories and feelings straight from
+              the soul.
             </p>
-
           </div>
-
         </div>
-
       </div>
 
       {/* MAIN SECTION */}
 
       <div className="container pb-5">
-
         <div className="row">
-
           {/* LEFT SIDE */}
 
           <div className="col-lg-8">
-
             {posts.length > 0 ? (
-
               posts.map((post) => (
-
-                <div
-                  key={post._id}
-                  className="thought-card overflow-hidden"
-                >
-
+                <div key={post._id} className="thought-card overflow-hidden">
                   {/* IMAGE */}
 
                   <div className="position-relative">
-
                     <img
-  src={`http://localhost:5000/${post.image}`}
-  alt={post.title}
-  className="thought-img"
-/>
+                     src={`${API_URL}/${post.image}`}
+                      alt={post.title}
+                      className="thought-img"
+                    />
 
                     {/* CATEGORY */}
 
-                    <div className="category-badge">
-
-                      {post.category}
-
-                    </div>
-
+                    <div className="category-badge">{post.category}</div>
                   </div>
 
                   {/* CONTENT */}
 
                   <div className="card-content">
-
-                    <h2 className="thought-title">
-
-                      {post.title}
-
-                    </h2>
+                    <h2 className="thought-title">{post.title}</h2>
 
                     <p className="thought-excerpt">
-
-                      {post.excerpt?.slice(
-                        0,
-                        150
-                      )}...
-
+                      {post.excerpt?.slice(0, 150)}...
                     </p>
 
                     <button
-                      onClick={() =>
-                        navigate(
-                          `/poem/${post._id}`
-                        )
-                      }
+                      onClick={() => navigate(`/poem/${post._id}`)}
                       className="read-btn"
                     >
                       Read Full Poem →
                     </button>
-
                   </div>
-
                 </div>
-
               ))
-
             ) : (
-
               <div className="empty-box">
-
-                <h3>
-                  No Poems Found 😔
-                </h3>
-
+                <h3>No Poems Found 😔</h3>
               </div>
-
             )}
-
           </div>
 
           {/* RIGHT SIDEBAR */}
 
           <div className="col-lg-4 mt-5 mt-lg-0">
-
             <div className="sidebar-box">
+              <h5 className="sidebar-title">RECENT POEMS</h5>
 
-              <h5 className="sidebar-title">
+              {posts.slice(0, 5).map((post) => (
+                <div
+                  key={post._id}
+                  className="recent-post"
+                  onClick={() => navigate(`/poem/${post._id}`)}
+                >
+                  <img
+                    src={`${API_URL}/${post.image}`}
+                    alt={post.title}
+                    className="recent-img"
+                  />
 
-                RECENT POEMS
+                  <div>
+                    <p className="recent-title">{post.title}</p>
 
-              </h5>
-
-              {posts
-                .slice(0, 5)
-                .map((post) => (
-
-                  <div
-                    key={post._id}
-                    className="recent-post"
-                    onClick={() =>
-                      navigate(
-                        `/poem/${post._id}`
-                      )
-                    }
-                  >
-
-                    <img
-                   src={`http://localhost:5000/${post.image}`}
-                      alt={post.title}
-                      className="recent-img"
-                    />
-
-                    <div>
-
-                      <p className="recent-title">
-
-                        {post.title}
-
-                      </p>
-
-                      <small className="recent-category">
-
-                        {post.category}
-
-                      </small>
-
-                    </div>
-
+                    <small className="recent-category">{post.category}</small>
                   </div>
-
-                ))}
-
+                </div>
+              ))}
             </div>
-
           </div>
-
         </div>
-
       </div>
 
       {/* CSS */}
@@ -514,7 +414,6 @@ const Poems = () => {
         }
 
       `}</style>
-
     </div>
   );
 };

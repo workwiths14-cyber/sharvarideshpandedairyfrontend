@@ -2,39 +2,27 @@ import React, { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-
-import {
-  ToastContainer,
-  toast,
-} from "react-toastify";
-
+import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const LoginPage = () => {
-
-  const [showPassword, setShowPassword] =
-    useState(false);
+  const API_URL = process.env.REACT_APP_API_URL;
+  const [showPassword, setShowPassword] = useState(false);
 
   const [email, setEmail] = useState("");
 
-  const [password, setPassword] =
-    useState("");
+  const [password, setPassword] = useState("");
 
   const navigate = useNavigate();
 
   // LOGIN FUNCTION
 
   const handleLogin = async () => {
-
     try {
-
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        {
-          email,
-          password,
-        }
-      );
+      const res = await axios.post(`${API_URL}/api/auth/login`, {
+        email,
+        password,
+      });
 
       // SUCCESS TOAST
 
@@ -42,140 +30,93 @@ const LoginPage = () => {
 
       // SAVE LOGIN
 
-      localStorage.setItem(
-        "isLoggedIn",
-        "true"
-      );
+      localStorage.setItem("isLoggedIn", "true");
 
       // REDIRECT
 
       setTimeout(() => {
         navigate("/dashboard");
       }, 1500);
-
     } catch (error) {
-
-      toast.error(
-        error.response.data.message
-      );
+      toast.error(error.response.data.message);
     }
   };
 
   return (
     <div className="login-container">
-
       {/* LEFT SIDE */}
 
       <div className="login-left">
-
         <div className="overlay"></div>
 
         <div className="left-content">
-
           <h1>Sharvari Writes</h1>
 
           <p>
-            A space where emotions,
-            thoughts and creativity
-            come alive through words.
+            A space where emotions, thoughts and creativity come alive through
+            words.
           </p>
-
         </div>
       </div>
 
       {/* RIGHT SIDE */}
 
       <div className="login-right">
-
         <div className="login-card">
-
           <h2>Welcome Back</h2>
 
-          <p className="sub-text">
-            Login to continue your dashboard
-          </p>
+          <p className="sub-text">Login to continue your dashboard</p>
 
           {/* EMAIL */}
 
           <div className="input-box">
-
             <label>Email Address</label>
 
             <input
               type="email"
               placeholder="Enter your email"
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
+              onChange={(e) => setEmail(e.target.value)}
             />
-
           </div>
 
           {/* PASSWORD */}
 
           <div className="input-box">
-
             <label>Password</label>
 
             <div className="password-wrapper">
-
               <input
-                type={
-                  showPassword
-                    ? "text"
-                    : "password"
-                }
+                type={showPassword ? "text" : "password"}
                 placeholder="Enter password"
                 value={password}
-                onChange={(e) =>
-                  setPassword(e.target.value)
-                }
+                onChange={(e) => setPassword(e.target.value)}
               />
 
               <button
                 type="button"
                 className="eye-btn"
-                onClick={() =>
-                  setShowPassword(
-                    !showPassword
-                  )
-                }
+                onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? (
-                  <EyeOff size={20} />
-                ) : (
-                  <Eye size={20} />
-                )}
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
-
             </div>
           </div>
 
           {/* OPTIONS */}
 
           <div className="login-options">
-
             <label className="remember">
-
               <input type="checkbox" />
-
               Remember Me
-
             </label>
 
-            <span className="forgot">
-              Forgot Password?
-            </span>
-
+            <span className="forgot">Forgot Password?</span>
           </div>
 
           {/* BUTTON */}
 
-          <button
-            className="login-btn"
-            onClick={handleLogin}
-          >
+          <button className="login-btn" onClick={handleLogin}>
             Login
           </button>
 
@@ -185,7 +126,6 @@ const LoginPage = () => {
             Don’t have an account?
             <span> Register</span>
           </p>
-
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import React, {
 import axios from "axios";
 
 import { useNavigate } from "react-router-dom";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const Articles = () => {
 
@@ -19,7 +20,7 @@ const Articles = () => {
     return image;
   }
 
-  return `http://localhost:5000/${image}`;
+  return `${API_URL}/${image}`;
 };
 
   const navigate = useNavigate();
@@ -39,9 +40,8 @@ const Articles = () => {
     try {
 
       const res = await axios.get(
-        "http://localhost:5000/api/article/all-articles"
-      );
-
+  `${API_URL}/api/article/all-articles`
+);
       setPosts(res.data.articles);
 
     } catch (error) {

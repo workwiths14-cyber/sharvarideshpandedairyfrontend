@@ -5,11 +5,14 @@ import React, {
 
 import axios from "axios";
 
+
 import { useNavigate } from "react-router-dom";
 
 import "@fortawesome/fontawesome-free/css/all.min.css";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const Aboutme = () => {
+  
 
   const navigate = useNavigate();
 
@@ -23,9 +26,9 @@ const Aboutme = () => {
     try {
 
       const res =
-        await axios.get(
-          "http://localhost:5000/api/home/get-home"
-        );
+  await axios.get(
+    `${API_URL}/api/home/get-home`
+  );
 
       setHomeData(res.data);
 
@@ -91,7 +94,7 @@ const Aboutme = () => {
         <div className="col-md-5 text-center mb-4 mb-md-0">
 
           <img
-            src={`http://localhost:5000/uploads/${homeData?.aboutImage}`}
+            src={`${API_URL}/uploads/${homeData?.aboutImage}`}
             alt="profile"
             className="img-fluid shadow-sm"
             style={{

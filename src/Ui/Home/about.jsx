@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+const API_URL = process.env.REACT_APP_API_URL;
 
 function About() {
 
@@ -13,9 +14,8 @@ function About() {
     try {
 
       const res = await axios.get(
-        "http://localhost:5000/api/home/get-home"
-      );
-
+  `${API_URL}/api/home/get-home`
+);
       setHomeData(res.data);
 
     } catch (error) {
@@ -46,7 +46,7 @@ function About() {
             <div className="about-img-wrapper">
 
               <img
-                src={`http://localhost:5000/uploads/${homeData?.aboutImage}`}
+                src={`${API_URL}/uploads/${homeData?.aboutImage}`}
                 alt="about"
                 className="about-img"
               />

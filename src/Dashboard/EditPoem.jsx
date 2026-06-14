@@ -9,6 +9,7 @@ import {
   useNavigate,
   useParams,
 } from "react-router-dom";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const EditPoem = () => {
 
@@ -38,8 +39,8 @@ const EditPoem = () => {
     try {
 
       const res = await axios.get(
-        `http://localhost:5000/api/poem/${id}`
-      );
+  `${API_URL}/api/poem/${id}`
+);
 
       setFormData({
         category: res.data.category,
@@ -50,8 +51,8 @@ const EditPoem = () => {
       });
 
       setPreview(
-        `http://localhost:5000/${res.data.image}`
-      );
+  `${API_URL}/${res.data.image}`
+);
 
     } catch (error) {
 
@@ -134,7 +135,7 @@ const EditPoem = () => {
       }
 
       await axios.put(
-        `http://localhost:5000/api/poem/update/${id}`,
+        `${API_URL}/api/poem/update/${id}`,
         data
       );
 

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const SettingsPage = () => {
 
@@ -15,7 +16,7 @@ const SettingsPage = () => {
     return image;
   }
 
-  return `http://localhost:5000/${image}`;
+  return `${API_URL}/${image}`;
 };
 
   const navigate = useNavigate();
@@ -36,18 +37,18 @@ const SettingsPage = () => {
       let url = "";
 
       if (selectedMenu === "ARTICLES") {
-        url =
-          "http://localhost:5000/api/article/all-articles";
+       url =
+  `${API_URL}/api/article/all-articles`;
       }
 
       if (selectedMenu === "THOUGHTS") {
-        url =
-          "http://localhost:5000/api/thought";
+       url =
+  `${API_URL}/api/thought`;
       }
 
       if (selectedMenu === "POEMS") {
-        url =
-          "http://localhost:5000/api/poem";
+       url =
+  `${API_URL}/api/poem`;
       }
 
       const res = await axios.get(url);
@@ -82,18 +83,18 @@ const SettingsPage = () => {
       let url = "";
 
       if (selectedMenu === "ARTICLES") {
-        url =
-          `http://localhost:5000/api/article/delete/${id}`;
+       url =
+  `${API_URL}/api/article/delete/${id}`;
       }
 
       if (selectedMenu === "THOUGHTS") {
-        url =
-          `http://localhost:5000/api/thought/delete/${id}`;
+       url =
+  `${API_URL}/api/thought/delete/${id}`;
       }
 
       if (selectedMenu === "POEMS") {
-        url =
-          `http://localhost:5000/api/poem/delete/${id}`;
+      url =
+  `${API_URL}/api/poem/delete/${id}`;
       }
 
       await axios.delete(url);

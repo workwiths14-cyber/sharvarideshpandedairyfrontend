@@ -1,328 +1,170 @@
-import React, {
-  useEffect,
-  useState,
-} from "react";
+import React, { useEffect, useState } from "react";
 
 import axios from "axios";
 
-import {
-  useNavigate,
-} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-import {
-  ArrowRight,
-} from "lucide-react";
-
+import { ArrowRight } from "lucide-react";
+const API_URL = process.env.REACT_APP_API_URL;
 function Featured() {
+  const navigate = useNavigate();
 
-  const navigate =
-    useNavigate();
-
-  const [featuredPosts,
-    setFeaturedPosts] =
-    useState([]);
+  const [featuredPosts, setFeaturedPosts] = useState([]);
 
   // ================= IMAGE URL =================
 
-  const getImageUrl = (
-    image
-  ) => {
-
+  const getImageUrl = (image) => {
     if (!image) {
-
       return "https://via.placeholder.com/600x400";
     }
 
-    if (
-      image.startsWith("http")
-    ) {
-
+    if (image.startsWith("http")) {
       return image;
     }
 
-    return `http://localhost:5000/${image}`;
+    return `${API_URL}/${image}`;
   };
 
   // ================= FETCH DATA =================
 
-  const fetchFeaturedPosts =
-    async () => {
+  const fetchFeaturedPosts = async () => {
+    try {
+      const articleRes = await axios.get(`${API_URL}/api/article/all-articles`);
 
-      try {
+      const thoughtRes = await axios.get(`${API_URL}/api/thought`);
 
-        const articleRes =
-          await axios.get(
-            "http://localhost:5000/api/article/all-articles"
-          );
+      const poemRes = await axios.get(`${API_URL}/api/poem`);
 
-        const thoughtRes =
-          await axios.get(
-            "http://localhost:5000/api/thought"
-          );
+      // ARTICLES
 
-        const poemRes =
-          await axios.get(
-            "http://localhost:5000/api/poem"
-          );
+      const articles = articleRes.data.articles.map((item) => ({
+        ...item,
+        type: "Articles",
+      }));
 
-        // ARTICLES
+      // THOUGHTS
 
-        const articles =
-          articleRes.data.articles.map(
-            (item) => ({
-              ...item,
-              type: "Articles",
-            })
-          );
+      const thoughts = thoughtRes.data.map((item) => ({
+        ...item,
+        type: "Thoughts",
+      }));
 
-        // THOUGHTS
+      // POEMS
 
-        const thoughts =
-          thoughtRes.data.map(
-            (item) => ({
-              ...item,
-              type: "Thoughts",
-            })
-          );
+      const poems = poemRes.data.map((item) => ({
+        ...item,
+        type: "Poems",
+      }));
 
-        // POEMS
+      // MERGE
 
-        const poems =
-          poemRes.data.map(
-            (item) => ({
-              ...item,
-              type: "Poems",
-            })
-          );
+      const allPosts = [...articles, ...thoughts, ...poems];
 
-        // MERGE
+      // SORT
 
-        const allPosts = [
-          ...articles,
-          ...thoughts,
-          ...poems,
-        ];
+      const sortedPosts = allPosts.sort(
+        (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
+      );
 
-        // SORT
-
-        const sortedPosts =
-          allPosts.sort(
-            (a, b) =>
-              new Date(
-                b.createdAt
-              ) -
-              new Date(
-                a.createdAt
-              )
-          );
-
-        setFeaturedPosts(
-          sortedPosts.slice(0, 3)
-        );
-
-      } catch (error) {
-
-        console.log(error);
-      }
-    };
+      setFeaturedPosts(sortedPosts.slice(0, 3));
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   useEffect(() => {
-
     fetchFeaturedPosts();
-
   }, []);
 
   // ================= READ MORE =================
 
-  const handleReadMore = (
-    post
-  ) => {
-
-    if (
-      post.type === "Articles"
-    ) {
-
-      navigate(
-        `/article/${post._id}`
-      );
+  const handleReadMore = (post) => {
+    if (post.type === "Articles") {
+      navigate(`/article/${post._id}`);
     }
 
-    if (
-      post.type === "Thoughts"
-    ) {
-
-      navigate(
-        `/thought/${post._id}`
-      );
+    if (post.type === "Thoughts") {
+      navigate(`/thought/${post._id}`);
     }
 
-    if (
-      post.type === "Poems"
-    ) {
-
-      navigate(
-        `/poem/${post._id}`
-      );
+    if (post.type === "Poems") {
+      navigate(`/poem/${post._id}`);
     }
   };
 
   return (
-
-    <section
-      className="featured-section"
-    >
-
+    <section className="featured-section">
       {/* TOP */}
 
       <div className="container text-center mb-5">
+        <p className="featured-small">LATEST WRITINGS</p>
 
-        <p className="featured-small">
-          LATEST WRITINGS
-        </p>
-
-        <h2 className="featured-title">
-          Featured Writings
-        </h2>
+        <h2 className="featured-title">Featured Writings</h2>
 
         <p className="featured-desc">
-          A collection of thoughts,
-          poems and meaningful
-          stories crafted with
+          A collection of thoughts, poems and meaningful stories crafted with
           emotions and imagination.
         </p>
-
       </div>
 
       {/* CARDS */}
 
       <div className="container">
-
         <div className="row g-4">
+          {featuredPosts.length > 0 ? (
+            featuredPosts.map((post, index) => (
+              <div className="col-lg-4" key={post._id}>
+                <div className="featured-card">
+                  {/* IMAGE */}
 
-          {featuredPosts.length >
-          0 ? (
+                  <div className="img-box">
+                    <img
+                      src={getImageUrl(post.image)}
+                      className="featured-img"
+                      alt={post.title}
+                    />
 
-            featuredPosts.map(
-              (
-                post,
-                index
-              ) => (
+                    {/* BADGE */}
 
-                <div
-                  className="col-lg-4"
-                  key={
-                    post._id
-                  }
-                >
-
-                  <div className="featured-card">
-
-                    {/* IMAGE */}
-
-                    <div className="img-box">
-
-                      <img
-                        src={getImageUrl(
-                          post.image
-                        )}
-                        className="featured-img"
-                        alt={
-                          post.title
-                        }
-                      />
-
-                      {/* BADGE */}
-
-                      <span
-                        className={`featured-badge ${
-                          index ===
-                          0
-                            ? "dark-badge"
-                            : "light-badge"
-                        }`}
-                      >
-
-                        NEW
-
-                      </span>
-
-                    </div>
-
-                    {/* CONTENT */}
-
-                    <div className="card-content">
-
-                      <p className="card-type">
-
-                        {
-                          post.type
-                        }
-
-                      </p>
-
-                      <h3 className="card-title">
-
-                        {
-                          post.title
-                        }
-
-                      </h3>
-
-                      <p className="card-desc">
-
-                        {post.excerpt?.slice(
-                          0,
-                          110
-                        )}
-
-                        {post
-                          .excerpt
-                          ?.length >
-                          110 &&
-                          "..."}
-
-                      </p>
-
-                      <button
-                        onClick={() =>
-                          handleReadMore(
-                            post
-                          )
-                        }
-                        className="read-btn"
-                      >
-
-                        Read More
-
-                        <ArrowRight
-                          size={
-                            18
-                          }
-                        />
-
-                      </button>
-
-                    </div>
-
+                    <span
+                      className={`featured-badge ${
+                        index === 0 ? "dark-badge" : "light-badge"
+                      }`}
+                    >
+                      NEW
+                    </span>
                   </div>
 
+                  {/* CONTENT */}
+
+                  <div className="card-content">
+                    <p className="card-type">{post.type}</p>
+
+                    <h3 className="card-title">{post.title}</h3>
+
+                    <p className="card-desc">
+                      {post.excerpt?.slice(0, 110)}
+
+                      {post.excerpt?.length > 110 && "..."}
+                    </p>
+
+                    <button
+                      onClick={() => handleReadMore(post)}
+                      className="read-btn"
+                    >
+                      Read More
+                      <ArrowRight size={18} />
+                    </button>
+                  </div>
                 </div>
-              )
-            )
+              </div>
+            ))
           ) : (
-
             <div className="empty-box">
-
-              <h4>
-                No Featured
-                Posts Found 😔
-              </h4>
-
+              <h4>No Featured Posts Found 😔</h4>
             </div>
           )}
-
         </div>
-
       </div>
 
       {/* CSS */}
@@ -520,7 +362,6 @@ function Featured() {
         }
 
       `}</style>
-
     </section>
   );
 }

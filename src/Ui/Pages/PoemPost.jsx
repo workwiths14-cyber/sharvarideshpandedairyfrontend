@@ -10,6 +10,8 @@ import {
   useParams,
 } from "react-router-dom";
 
+const API_URL = process.env.REACT_APP_API_URL;
+
 const PoemPost = () => {
 
   const navigate = useNavigate();
@@ -30,8 +32,8 @@ const PoemPost = () => {
     try {
 
       const res = await axios.get(
-        `http://localhost:5000/api/poem/${id}`
-      );
+  `${API_URL}/api/poem/${id}`
+);
 
       setPost(res.data);
 
@@ -50,8 +52,8 @@ const PoemPost = () => {
       try {
 
         const res = await axios.get(
-          "http://localhost:5000/api/poem"
-        );
+  `${API_URL}/api/poem`
+);
 
         setRelatedPoems(res.data);
 
@@ -167,7 +169,7 @@ const PoemPost = () => {
               <div className="img-box">
 
                 <img
-                 src={`http://localhost:5000/${post.image}`}
+                 src={`${API_URL}/${post.image}`}
                   alt={post.title}
                   className="post-img"
                 />

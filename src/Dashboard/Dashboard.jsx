@@ -9,6 +9,7 @@ import {
 import "react-toastify/dist/ReactToastify.css";
 
 import SettingsPage from "./Settings";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const Dashboard = () => {
 
@@ -207,7 +208,7 @@ const Dashboard = () => {
 
         const res =
           await axios.post(
-            "http://localhost:5000/api/home/save-home",
+            `${API_URL}/api/home/save-home`,
             formData,
             {
               headers: {
@@ -275,7 +276,7 @@ const Dashboard = () => {
 
         const res =
           await axios.post(
-            "http://localhost:5000/api/thought/create-thought",
+           `${API_URL}/api/thought/create-thought`,
             formData,
             {
               headers: {
@@ -363,7 +364,7 @@ const Dashboard = () => {
 
         const res =
           await axios.post(
-            "http://localhost:5000/api/poem/create-poem",
+            `${API_URL}/api/poem/create-poem`,
             formData,
             {
               headers: {
@@ -443,7 +444,7 @@ const Dashboard = () => {
 
         const res =
           await axios.post(
-            "http://localhost:5000/api/article/create-article",
+            `${API_URL}/api/article/create-article`,
             formData,
             {
               headers: {

@@ -9,6 +9,7 @@ import {
   useNavigate,
   useParams,
 } from "react-router-dom";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const EditArticle = () => {
 
@@ -38,8 +39,8 @@ const EditArticle = () => {
     try {
 
       const res = await axios.get(
-        `http://localhost:5000/api/article/${id}`
-      );
+  `${API_URL}/api/article/${id}`
+);
 
       const article =
         res.data.article || res.data;
@@ -53,8 +54,8 @@ const EditArticle = () => {
       });
 
       setPreview(
-        `http://localhost:5000/${article.image}`
-      );
+  `${API_URL}/${article.image}`
+);
 
     } catch (error) {
 

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 import { useNavigate, useParams } from "react-router-dom";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const Post = () => {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ const Post = () => {
 
   const fetchPost = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/thought/${id}`);
+      const res = await axios.get(`${API_URL}/api/thought/${id}`);
 
       setPost(res.data);
     } catch (error) {
@@ -29,7 +30,7 @@ const Post = () => {
 
   const fetchRelatedPosts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/thought");
+      const res = await axios.get(`${API_URL}/api/thought`);
 
       setRelatedPosts(res.data);
     } catch (error) {
@@ -108,11 +109,11 @@ const Post = () => {
               {/* FEATURE IMAGE */}
 
               <div className="img-box">
-               <img
-    src={`http://localhost:5000/${post.image}`}
-    alt={post.title}
-    className="post-img"
-  />
+                <img
+                  src={`${API_URL}/${post.image}`}
+                  alt={post.title}
+                  className="post-img"
+                />
               </div>
 
               {/* CONTENT */}
@@ -165,10 +166,10 @@ const Post = () => {
                     onClick={() => navigate(`/post/${item._id}`)}
                   >
                     <img
-  src={`http://localhost:5000/${post.image}`}
-  alt={post.title}
-  className="post-img"
-/>
+                      src={`http://localhost:5000/${post.image}`}
+                      alt={post.title}
+                      className="post-img"
+                    />
 
                     <div>
                       <p className="related-title">{item.title}</p>
